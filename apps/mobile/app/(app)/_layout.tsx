@@ -19,7 +19,9 @@ export default function AppLayout() {
         },
         tabBarActiveTintColor: colors.brand[400],
         tabBarInactiveTintColor: colors.text.muted,
-        tabBarLabelStyle: { fontSize: 10, fontWeight: '800', letterSpacing: 2 },
+        // Wide letter-spacing truncates ANALYTICS on small Android phones.
+        tabBarLabelStyle: { fontSize: 9, fontWeight: '800', letterSpacing: 0.5 },
+        tabBarItemStyle: { minWidth: 0, paddingHorizontal: 1 },
       }}
     >
       <Tabs.Screen
