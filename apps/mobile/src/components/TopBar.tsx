@@ -19,9 +19,9 @@ interface TopBarProps {
 export function TopBar({ title, showAvatar, showBack, rightSlot }: TopBarProps) {
   return (
     <View className="flex-row items-center justify-between px-5 py-3">
-      <View className="flex-row items-center flex-1">
+      <View className="flex-row items-center flex-1 min-w-0">
         {showBack ? (
-          <Pressable onPress={() => router.back()} hitSlop={10} className="mr-3">
+          <Pressable onPress={() => router.back()} hitSlop={10} className="mr-3 shrink-0" accessibilityRole="button" accessibilityLabel="Go back">
             <Ionicons name="chevron-back" size={26} color={colors.text.primary} />
           </Pressable>
         ) : showAvatar ? (
@@ -40,7 +40,12 @@ export function TopBar({ title, showAvatar, showBack, rightSlot }: TopBarProps) 
           </Pressable>
         ) : null}
         <Text
+          numberOfLines={1}
+          ellipsizeMode="tail"
+          adjustsFontSizeToFit
+          minimumFontScale={0.75}
           style={{
+            flexShrink: 1,
             color: colors.brand[400],
             fontWeight: '800',
             letterSpacing: 2,
@@ -51,7 +56,7 @@ export function TopBar({ title, showAvatar, showBack, rightSlot }: TopBarProps) 
           {title ?? 'CYMETRIC'}
         </Text>
       </View>
-      {rightSlot && <View className="flex-row items-center gap-3">{rightSlot}</View>}
+      {rightSlot && <View className="flex-row items-center gap-3 shrink-0">{rightSlot}</View>}
     </View>
   );
 }
